@@ -46,7 +46,7 @@ export function ConciergeSection() {
       >
         <div className="lg:col-span-5">
           <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
-            Личный консьерж Дома
+            Персональный расчёт
           </p>
           <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-5xl">
             Соберите параметры своего изделия
@@ -179,7 +179,7 @@ export function ConciergeSection() {
               color: 'var(--accent-ink)',
             }}
           >
-            Сформировать запрос для консьержа
+            Оставить заявку на расчёт
           </button>
 
           {submittedBrief && (

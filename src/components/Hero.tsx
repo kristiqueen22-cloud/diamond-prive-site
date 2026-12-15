@@ -95,6 +95,31 @@ export function Hero() {
             background: 'linear-gradient(90deg, rgba(7,9,13,0.4) 0%, transparent 100%)',
           }}
         />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 left-7 z-10 flex select-none flex-col items-start sm:bottom-8 sm:left-9"
+        >
+          <span
+            className="font-display text-xs tracking-[0.42em] uppercase sm:text-sm"
+            style={{
+              color: 'rgba(244, 240, 232, 0.46)',
+              textShadow: '0 1px 1px rgba(0, 0, 0, 0.9), 0 0 18px rgba(200, 168, 107, 0.2)',
+            }}
+          >
+            DIAMOND PRIVÉ
+          </span>
+          <span
+            className="font-display -mt-0.5 origin-top scale-y-[-0.7] text-xs tracking-[0.42em] uppercase sm:text-sm"
+            style={{
+              color: 'rgba(244, 240, 232, 0.16)',
+              maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 82%)',
+              WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 82%)',
+            }}
+          >
+            DIAMOND PRIVÉ
+          </span>
+        </div>
       </div>
     </section>
   );

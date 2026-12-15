@@ -73,7 +73,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
               color: 'var(--accent-ink)',
             }}
           >
-            Консьерж
+            Персональный расчёт
           </a>
 
           <button

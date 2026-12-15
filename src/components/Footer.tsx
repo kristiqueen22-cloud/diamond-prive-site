@@ -2,7 +2,7 @@ import { BRAND_LINKS } from '../content/site';
 
 const SOCIALS = [
   { label: 'Telegram-канал', handle: '@DIAMONDPRIVE2026', href: BRAND_LINKS.telegramChannel },
-  { label: 'Консьерж-бот', handle: '@diamondprive_ai', href: BRAND_LINKS.telegramBot },
+  { label: 'Бот расчёта', handle: '@diamondprive_ai', href: BRAND_LINKS.telegramBot },
   { label: 'Instagram', handle: '@diamondprive_ru', href: BRAND_LINKS.instagram },
   { label: 'YouTube Shorts', handle: '@diamondprive_ru', href: BRAND_LINKS.youtube },
   { label: 'Threads', handle: '@diamondprive_ru', href: BRAND_LINKS.threads },
