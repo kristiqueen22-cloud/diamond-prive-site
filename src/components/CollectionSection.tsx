@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight } from '@phosphor-icons/react';
 import {
   COLLECTION_PIECES,
   FILTER_TABS,
@@ -29,19 +28,24 @@ export function CollectionSection() {
     <section id="collection" className="mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32">
       <div
         data-reveal
-        className="flex flex-col justify-between gap-8 border-b pb-10 lg:flex-row lg:items-end"
+        className="flex flex-col items-center gap-6 border-b pb-10 text-center"
         style={{ borderColor: 'var(--line)' }}
       >
-        <div>
-          <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
+        <div className="flex max-w-2xl flex-col items-center">
+          <p className="font-editorial text-[10px] font-normal uppercase tracking-[0.34em] text-[var(--accent)]">
             Избранные силуэты 2026
           </p>
-          <h2 className="font-display text-3xl font-normal tracking-tight text-[var(--ink)] sm:text-5xl">
+          <div className="my-4 h-px w-10 bg-[var(--accent)]/60" aria-hidden="true" />
+          <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
             Коллекция в белом и жёлтом золоте
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Фильтр по металлу и камням">
+        <div
+          className="mt-2 flex flex-wrap justify-center gap-2.5"
+          role="tablist"
+          aria-label="Фильтр по металлу и камням"
+        >
           {FILTER_TABS.map((tab) => {
             const active = activeFilter === tab.id;
             return (
@@ -52,7 +56,7 @@ export function CollectionSection() {
                 aria-selected={active}
                 data-testid={`filter-${tab.id}`}
                 onClick={() => setActiveFilter(tab.id)}
-                className="font-editorial border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] transition-colors"
+                className="font-editorial border px-5 py-2.5 text-[10px] font-normal uppercase tracking-[0.2em] transition-colors"
                 style={{
                   borderColor: active ? 'var(--accent)' : 'var(--line)',
                   backgroundColor: active ? 'var(--accent)' : 'transparent',
@@ -77,7 +81,7 @@ export function CollectionSection() {
             <button
               type="button"
               onClick={() => setSelectedPiece(piece)}
-              className="flex h-full w-full flex-col text-left focus:outline-none"
+              className="flex h-full w-full flex-col text-center focus:outline-none"
             >
               <div className="media-frame aspect-[3/4] w-full overflow-hidden">
                 <img
@@ -88,28 +92,22 @@ export function CollectionSection() {
                 />
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-6">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-editorial text-[10px] uppercase tracking-[0.22em] text-[var(--accent)]">
-                      {piece.categoryLabel}
-                    </span>
-                    <ArrowUpRight
-                      size={15}
-                      className="text-[var(--ink-muted)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
-                    />
-                  </div>
+              <div className="flex flex-1 flex-col items-center justify-between p-6 text-center">
+                <div className="flex flex-col items-center">
+                  <span className="font-editorial text-[10px] font-normal uppercase tracking-[0.24em] text-[var(--accent)]">
+                    {piece.categoryLabel}
+                  </span>
 
-                  <h3 className="font-display mt-2.5 text-2xl font-normal leading-snug text-[var(--ink)]">
+                  <h3 className="font-display mt-2.5 text-2xl font-light leading-snug text-[var(--ink)] sm:text-[26px]">
                     {piece.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-2 max-w-xs text-xs font-light leading-relaxed text-[var(--ink-muted)] sm:text-sm">
                     {piece.subtitle}
                   </p>
                 </div>
 
                 <div
-                  className="font-editorial mt-6 border-t pt-4 text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]"
+                  className="font-editorial mt-6 w-full border-t pt-4 text-[10px] font-normal uppercase tracking-[0.2em] text-[var(--ink-muted)]"
                   style={{ borderColor: 'var(--line)' }}
                 >
                   {piece.metalLabel}

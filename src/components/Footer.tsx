@@ -26,7 +26,7 @@ export function Footer() {
             className="h-12 w-12 rounded-full object-cover ring-1 ring-[var(--line-strong)]"
           />
           <div>
-            <p className="font-display text-xl tracking-[0.18em] text-[var(--ink)]">
+            <p className="font-display text-xl font-light tracking-[0.2em] text-[var(--ink)]">
               DIAMOND PRIVÉ
             </p>
             <p className="text-xs text-[var(--ink-muted)]">

@@ -48,7 +48,7 @@ export function ConciergeSection() {
           <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Персональный расчёт
           </p>
-          <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-5xl">
+          <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
             Соберите параметры своего изделия
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">

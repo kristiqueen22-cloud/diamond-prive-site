@@ -33,10 +33,10 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--line-strong)]"
           />
           <div className="flex flex-col">
-            <span className="font-display text-lg tracking-[0.22em] text-[var(--ink)]">
+            <span className="font-display text-xl font-light tracking-[0.22em] text-[var(--ink)]">
               DIAMOND PRIVÉ
             </span>
-            <span className="font-editorial text-[9px] uppercase tracking-[0.34em] text-[var(--ink-muted)]">
+            <span className="font-editorial text-[9px] font-normal uppercase tracking-[0.34em] text-[var(--ink-muted)]">
               Haute Joaillerie
             </span>
           </div>

@@ -19,7 +19,7 @@ export function FaqSection() {
           <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Детали заказа
           </p>
-          <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-4xl">
+          <h2 className="font-display text-3xl font-light text-[var(--ink)] sm:text-4xl">
             Частые вопросы о камнях и расчёте
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
@@ -39,7 +39,7 @@ export function FaqSection() {
                   onClick={() => setOpenId(expanded ? '' : item.id)}
                   className="flex w-full items-center justify-between gap-4 text-left focus:outline-none"
                 >
-                  <span className="font-display text-xl font-normal text-[var(--ink)] sm:text-2xl">
+                  <span className="font-display text-2xl font-light text-[var(--ink)] sm:text-[26px]">
                     {item.question}
                   </span>
                   <CaretDown

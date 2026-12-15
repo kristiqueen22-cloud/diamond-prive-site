@@ -61,7 +61,7 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
             </span>
             <h3
               id="modal-piece-title"
-              className="font-display mt-2.5 text-3xl font-normal text-[var(--ink)] sm:text-4xl"
+              className="font-display mt-2.5 text-3xl font-light text-[var(--ink)] sm:text-4xl"
             >
               {piece.title}
             </h3>

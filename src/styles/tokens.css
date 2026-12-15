@@ -30,7 +30,7 @@
 }
 
 :root {
-  --font-display: 'Prata', Georgia, serif;
-  --font-sans: 'Tenor Sans', 'Manrope', sans-serif;
-  --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cormorant', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
 }

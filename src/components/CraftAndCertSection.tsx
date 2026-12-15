@@ -3,11 +3,12 @@ import { CRAFT_PILLARS } from '../content/site';
 export function CraftAndCertSection() {
   return (
     <section id="craft" className="mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32">
-      <div data-reveal className="max-w-2xl">
-        <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
+      <div data-reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
+        <p className="font-editorial text-[10px] font-normal uppercase tracking-[0.34em] text-[var(--accent)]">
           Ювелирный стандарт Дома
         </p>
-        <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-5xl">
+        <div className="my-4 h-px w-10 bg-[var(--accent)]/60" aria-hidden="true" />
+        <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
           Честные материалы, проба металла и подтверждение каждого камня
         </h2>
       </div>
@@ -17,26 +18,29 @@ export function CraftAndCertSection() {
           <div
             key={pillar.index}
             data-reveal
-            className="flex flex-col justify-between border p-8 sm:p-9"
+            className="flex flex-col items-center justify-between border p-8 text-center sm:p-10"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--line)',
             }}
           >
-            <div>
-              <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: 'var(--line)' }}>
-                <span className="font-display text-lg tracking-[0.16em] text-[var(--accent)]">
-                  {pillar.index}
-                </span>
-                <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-                  {pillar.metric}
-                </span>
-              </div>
+            <div className="flex flex-col items-center">
+              <span className="font-display text-xl font-light tracking-[0.2em] text-[var(--accent)]">
+                {pillar.index}
+              </span>
+              <span className="font-editorial mt-1.5 text-[10px] font-normal uppercase tracking-[0.22em] text-[var(--ink-muted)]">
+                {pillar.metric}
+              </span>
+              <div
+                className="my-5 h-px w-10"
+                style={{ backgroundColor: 'var(--line-strong)' }}
+                aria-hidden="true"
+              />
 
-              <h3 className="font-display mt-6 text-2xl font-normal text-[var(--ink)]">
+              <h3 className="font-display text-2xl font-light text-[var(--ink)] sm:text-[26px]">
                 {pillar.title}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+              <p className="mt-3 text-sm font-light leading-relaxed text-[var(--ink-muted)]">
                 {pillar.description}
               </p>
             </div>

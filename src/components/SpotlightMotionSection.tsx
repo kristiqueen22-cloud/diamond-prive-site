@@ -67,7 +67,7 @@ export function SpotlightMotionSection() {
           <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Оптика камня и живой свет софитов
           </p>
-          <h2 className="font-display text-3xl font-normal leading-tight text-[var(--ink)] sm:text-5xl">
+          <h2 className="font-display text-4xl font-light leading-tight text-[var(--ink)] sm:text-5xl">
             Блеск, который не нуждается в фильтрах и придуманных эффектах
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
