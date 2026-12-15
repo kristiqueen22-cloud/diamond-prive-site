@@ -2,9 +2,9 @@ import { CRAFT_PILLARS } from '../content/site';
 
 export function CraftAndCertSection() {
   return (
-    <section id="craft" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="craft" className="mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32">
       <div data-reveal className="max-w-2xl">
-        <p className="font-mono-spec mb-3 text-[11px] uppercase tracking-[0.26em] text-[var(--accent)]">
+        <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
           Ювелирный стандарт Дома
         </p>
         <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-5xl">
@@ -17,18 +17,18 @@ export function CraftAndCertSection() {
           <div
             key={pillar.index}
             data-reveal
-            className="flex flex-col justify-between rounded-2xl border p-7 sm:p-8"
+            className="flex flex-col justify-between border p-8 sm:p-9"
             style={{
               backgroundColor: 'var(--surface)',
               borderColor: 'var(--line)',
             }}
           >
             <div>
-              <div className="flex items-center justify-between">
-                <span className="font-mono-spec text-xs tracking-[0.2em] text-[var(--accent)]">
+              <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: 'var(--line)' }}>
+                <span className="font-display text-lg tracking-[0.16em] text-[var(--accent)]">
                   {pillar.index}
                 </span>
-                <span className="font-mono-spec text-[11px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+                <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                   {pillar.metric}
                 </span>
               </div>

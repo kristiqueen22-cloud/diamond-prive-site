@@ -5,78 +5,96 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative flex min-h-screen items-end overflow-hidden bg-[#06080d] pt-24 text-[#f3efe7]"
+      className="relative grid min-h-screen grid-cols-1 bg-[#07090d] pt-18 text-[#f4f0e8] lg:grid-cols-12"
     >
-      <video
-        data-testid="hero-video"
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="./videos/hero-poster.jpg"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
-      >
-        <source src="./videos/hero-spotlight.mp4" type="video/mp4" />
-      </video>
-
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(8,10,15,0.42) 0%, rgba(8,10,15,0.28) 30%, rgba(8,10,15,0.82) 66%, rgba(8,10,15,0.97) 100%)',
-        }}
-      />
-
-      <div
-        className="pointer-events-none absolute inset-0 hidden lg:block"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(8,10,15,0.84) 0%, rgba(8,10,15,0.46) 48%, rgba(8,10,15,0.06) 82%)',
-        }}
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24">
-        <div className="max-w-3xl">
+      <div className="relative z-10 flex flex-col justify-between px-6 py-10 sm:px-12 lg:col-span-6 lg:h-[calc(100vh-4.5rem)] lg:px-14 lg:py-10 xl:px-20">
+        <div className="my-auto max-w-xl">
           <p
             data-hero-stagger
-            className="font-mono-spec mb-4 text-[11px] uppercase tracking-[0.28em] text-[#c8a86b]"
+            className="font-editorial mb-4 text-[11px] uppercase tracking-[0.28em] text-[#c8a86b]"
           >
-            Белое и жёлтое золото 585 и 750 · Природные GIA · Лабораторные IGI
+            Золото 585 и 750 · Бриллианты GIA и IGI
           </p>
 
           <h1
             data-hero-stagger
-            className="font-display text-4xl font-normal leading-[1.04] tracking-[0.01em] text-[#f3efe7] sm:text-6xl lg:text-7xl"
+            className="font-display text-4xl font-normal leading-[1.08] tracking-[0.01em] text-[#f4f0e8] sm:text-5xl xl:text-[54px]"
           >
-            Архитектура света в благородном золоте и живых бриллиантах
+            Культовые силуэты высокой ювелирики и живой огонь бриллиантов
           </h1>
 
           <p
             data-hero-stagger
-            className="mt-6 max-w-xl text-base leading-relaxed text-[#cfd5e2] sm:text-lg"
+            className="mt-5 max-w-lg text-base leading-relaxed text-[#cfd5e2] sm:text-[17px]"
           >
-            Культовые ювелирные силуэты без переплаты за бутиковую витрину. Подбираем природные и лабораторные камни с подтверждёнными сертификатами и изготавливаем украшения по вашему запросу.
+            Исполняем знаковые украшения высокой ювелирики в золоте 750 и сертифицированных бриллиантах в 3-5 раз выгоднее бутиковой цены. Прозрачность чистой воды и ювелирный свет без компромиссов.
           </p>
 
-          <div data-hero-stagger className="mt-8 flex flex-wrap items-center gap-5">
+          <div data-hero-stagger className="mt-8 flex flex-wrap items-center gap-6">
             <a
               href="#collection"
-              className="inline-flex items-center gap-2 rounded-full bg-[#c8a86b] px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-[#080a0f] transition-opacity hover:opacity-90"
+              className="font-editorial inline-flex items-center justify-center border border-[#c8a86b] bg-[#c8a86b] px-8 py-3.5 text-[11px] uppercase tracking-[0.22em] text-[#07090d] transition-opacity hover:opacity-90"
             >
-              Смотреть коллекцию
+              Открыть коллекцию
             </a>
 
             <a
               href={BRAND_LINKS.telegramBot}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] text-[#f3efe7] underline decoration-[#c8a86b]/60 underline-offset-8 transition-colors hover:text-[#c8a86b]"
+              className="font-editorial inline-flex items-center gap-2 border-b border-[#c8a86b]/55 pb-1.5 text-[11px] uppercase tracking-[0.2em] text-[#f4f0e8] transition-colors hover:border-[#c8a86b] hover:text-[#c8a86b]"
             >
-              Индивидуальный расчёт в Telegram
+              Запросить расчёт в Telegram
               <ArrowDownRight size={15} />
             </a>
           </div>
         </div>
+
+        <div
+          data-hero-stagger
+          className="mt-8 grid grid-cols-3 gap-3 border-t pt-5 sm:gap-5"
+          style={{ borderColor: 'rgba(200, 168, 107, 0.22)' }}
+        >
+          <div>
+            <p className="font-editorial text-[9px] uppercase tracking-[0.14em] text-[#c8a86b] sm:text-[10px] sm:tracking-[0.2em]">
+              Металл
+            </p>
+            <p className="mt-1 text-xs text-[#cfd5e2]">Золото 585 и 750</p>
+          </div>
+          <div>
+            <p className="font-editorial text-[9px] uppercase tracking-[0.14em] text-[#c8a86b] sm:text-[10px] sm:tracking-[0.2em]">
+              Экспертиза
+            </p>
+            <p className="mt-1 text-xs text-[#cfd5e2]">Сертификаты GIA и IGI</p>
+          </div>
+          <div>
+            <p className="font-editorial text-[9px] uppercase tracking-[0.14em] text-[#c8a86b] sm:text-[10px] sm:tracking-[0.2em]">
+              Преимущество
+            </p>
+            <p className="mt-1 text-xs text-[#cfd5e2]">Выгоднее бутика в 3-5 раз</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="relative h-[420px] overflow-hidden bg-[#05070b] lg:col-span-6 lg:h-[calc(100vh-4.5rem)] lg:border-l lg:border-[#c8a86b]/25">
+        <video
+          data-testid="hero-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="./videos/hero-poster.jpg"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        >
+          <source src="./videos/hero-spotlight.mp4" type="video/mp4" />
+        </video>
+
+        <div
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 lg:block"
+          style={{
+            background: 'linear-gradient(90deg, rgba(7,9,13,0.4) 0%, transparent 100%)',
+          }}
+        />
       </div>
     </section>
   );

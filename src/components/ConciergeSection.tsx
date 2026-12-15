@@ -35,17 +35,17 @@ export function ConciergeSection() {
   };
 
   return (
-    <section id="concierge" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="concierge" className="mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32">
       <div
         data-reveal
-        className="grid grid-cols-1 gap-10 rounded-3xl border p-7 sm:p-12 lg:grid-cols-12"
+        className="grid grid-cols-1 gap-10 border p-8 sm:p-12 lg:grid-cols-12"
         style={{
           backgroundColor: 'var(--surface)',
           borderColor: 'var(--line-strong)',
         }}
       >
         <div className="lg:col-span-5">
-          <p className="font-mono-spec mb-3 text-[11px] uppercase tracking-[0.26em] text-[var(--accent)]">
+          <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Личный консьерж Дома
           </p>
           <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-5xl">
@@ -59,10 +59,10 @@ export function ConciergeSection() {
             className="mt-8 border-t pt-6"
             style={{ borderColor: 'var(--line)' }}
           >
-            <p className="text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+            <p className="font-editorial text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
               Или перейдите напрямую:
             </p>
-            <div className="mt-3 flex flex-wrap gap-4">
+            <div className="mt-3 flex flex-wrap gap-5">
               <a
                 href={BRAND_LINKS.telegramBot}
                 target="_blank"
@@ -87,13 +87,13 @@ export function ConciergeSection() {
         <form onSubmit={handleSubmit} className="space-y-5 lg:col-span-7" noValidate>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <label className="block">
-              <span className="font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+              <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                 Силуэт
               </span>
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="mt-2 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
+                className="mt-2 w-full border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
                 style={{
                   backgroundColor: 'var(--bg)',
                   borderColor: 'var(--line)',
@@ -108,13 +108,13 @@ export function ConciergeSection() {
             </label>
 
             <label className="block">
-              <span className="font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+              <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                 Металл
               </span>
               <select
                 value={metal}
                 onChange={(e) => setMetal(e.target.value)}
-                className="mt-2 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
+                className="mt-2 w-full border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
                 style={{
                   backgroundColor: 'var(--bg)',
                   borderColor: 'var(--line)',
@@ -127,13 +127,13 @@ export function ConciergeSection() {
             </label>
 
             <label className="block">
-              <span className="font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+              <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
                 Камень
               </span>
               <select
                 value={stone}
                 onChange={(e) => setStone(e.target.value)}
-                className="mt-2 w-full rounded-xl border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
+                className="mt-2 w-full border px-3.5 py-2.5 text-sm text-[var(--ink)] focus:outline-none"
                 style={{
                   backgroundColor: 'var(--bg)',
                   borderColor: 'var(--line)',
@@ -147,7 +147,7 @@ export function ConciergeSection() {
           </div>
 
           <label className="block">
-            <span className="font-mono-spec text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
+            <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
               Размер, желаемая каратность или комментарий
             </span>
             <textarea
@@ -156,7 +156,7 @@ export function ConciergeSection() {
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               placeholder="Например: размер кольца 16.5, ориентир 2 ct, огранка овал или изумруд"
-              className="mt-2 w-full rounded-xl border px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              className="mt-2 w-full border px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
               style={{
                 backgroundColor: 'var(--bg)',
                 borderColor: 'var(--line)',
@@ -173,7 +173,7 @@ export function ConciergeSection() {
           <button
             type="submit"
             data-testid="concierge-submit"
-            className="inline-flex items-center justify-center rounded-full px-7 py-3.5 text-xs font-medium uppercase tracking-[0.16em] transition-opacity hover:opacity-90"
+            className="font-editorial inline-flex items-center justify-center border border-[var(--accent)] px-8 py-4 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
             style={{
               backgroundColor: 'var(--accent)',
               color: 'var(--accent-ink)',
@@ -185,13 +185,13 @@ export function ConciergeSection() {
           {submittedBrief && (
             <div
               data-testid="concierge-result"
-              className="rounded-2xl border p-5"
+              className="border p-5"
               style={{
                 backgroundColor: 'var(--bg)',
                 borderColor: 'var(--line-strong)',
               }}
             >
-              <p className="font-mono-spec text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+              <p className="font-editorial text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
                 Готовый текст заявки
               </p>
               <p className="mt-2 text-sm text-[var(--ink)]">{submittedBrief}</p>
@@ -199,7 +199,7 @@ export function ConciergeSection() {
                 <button
                   type="button"
                   onClick={handleCopy}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-xs uppercase tracking-[0.12em] text-[var(--ink)] hover:border-[var(--accent)]"
+                  className="font-editorial inline-flex items-center gap-2 border border-[var(--line)] px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[var(--ink)] hover:border-[var(--accent)]"
                 >
                   {copied ? <Check size={14} /> : <Copy size={14} />}
                   {copied ? 'Скопировано' : 'Скопировать текст'}
@@ -208,7 +208,7 @@ export function ConciergeSection() {
                   href={`${BRAND_LINKS.telegramBot}?text=${encodeURIComponent(submittedBrief)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-medium uppercase tracking-[0.12em]"
+                  className="font-editorial inline-flex items-center gap-2 border border-[var(--accent)] px-5 py-2 text-[11px] uppercase tracking-[0.16em]"
                   style={{
                     backgroundColor: 'var(--accent)',
                     color: 'var(--accent-ink)',

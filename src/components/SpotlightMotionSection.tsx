@@ -36,9 +36,9 @@ export function SpotlightMotionSection() {
         borderColor: 'var(--line)',
       }}
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:items-center">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-10 lg:grid-cols-12 lg:items-center">
         <div data-reveal className="lg:col-span-5">
-          <div className="relative overflow-hidden rounded-2xl border border-[var(--line)] bg-[#080a0f]">
+          <div className="relative overflow-hidden border border-[var(--line)] bg-[#07090d]">
             <video
               ref={videoRef}
               data-testid="showcase-video"
@@ -56,7 +56,7 @@ export function SpotlightMotionSection() {
               onClick={toggleVideo}
               data-testid="showcase-video-toggle"
               aria-label={isPlaying ? 'Поставить видео на паузу' : 'Воспроизвести видео'}
-              className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center rounded-full border border-[#c8a86b]/50 bg-[#080a0f]/80 text-[#f3efe7] backdrop-blur-sm transition-colors hover:border-[#c8a86b]"
+              className="absolute right-4 bottom-4 flex h-10 w-10 items-center justify-center border border-[#c8a86b]/55 bg-[#07090d]/80 text-[#f4f0e8] backdrop-blur-sm transition-colors hover:border-[#c8a86b]"
             >
               {isPlaying ? <Pause size={16} /> : <Play size={16} />}
             </button>
@@ -64,7 +64,7 @@ export function SpotlightMotionSection() {
         </div>
 
         <div data-reveal className="lg:col-span-7">
-          <p className="font-mono-spec mb-3 text-[11px] uppercase tracking-[0.26em] text-[var(--accent)]">
+          <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Оптика камня и живой свет софитов
           </p>
           <h2 className="font-display text-3xl font-normal leading-tight text-[var(--ink)] sm:text-5xl">
@@ -75,30 +75,30 @@ export function SpotlightMotionSection() {
           </p>
 
           <div
-            className="mt-10 overflow-hidden rounded-2xl border"
+            className="mt-10 overflow-hidden border"
             style={{
               borderColor: 'var(--line-strong)',
-              backgroundColor: '#080a0f',
+              backgroundColor: '#07090d',
             }}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-              <span className="font-mono-spec text-[11px] uppercase tracking-[0.2em] text-[#c8a86b]">
-                Сигнатура Дома · HyperFrames
+              <span className="font-editorial text-[11px] uppercase tracking-[0.22em] text-[#c8a86b]">
+                Сигнатура Дома
               </span>
-              <span className="font-mono-spec text-[10px] uppercase tracking-[0.16em] text-[#9fa8ba]">
-                {reducedMotion ? 'Статичный режим' : '8s Spotlight Loop'}
+              <span className="font-editorial text-[10px] uppercase tracking-[0.18em] text-[#9da6b8]">
+                {reducedMotion ? 'Статичный режим' : 'Свет софитов'}
               </span>
             </div>
 
             {reducedMotion ? (
-              <div className="flex aspect-video w-full flex-col items-center justify-center p-8 text-center text-[#f3efe7]">
+              <div className="flex aspect-video w-full flex-col items-center justify-center p-8 text-center text-[#f4f0e8]">
                 <img
                   src="./images/brand-logo.png"
                   alt="DIAMOND PRIVÉ"
                   className="h-28 w-28 rounded-full object-cover ring-1 ring-[#c8a86b]/40"
                 />
                 <p className="font-display mt-4 text-3xl tracking-[0.14em]">DIAMOND PRIVÉ</p>
-                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#9fa8ba]">
+                <p className="font-editorial mt-2 text-xs uppercase tracking-[0.2em] text-[#9da6b8]">
                   Золото 585 и 750 · Природные GIA · Лабораторные IGI
                 </p>
               </div>

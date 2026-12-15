@@ -5,7 +5,7 @@
   html {
     background-color: var(--bg);
     color: var(--ink);
-    font-family: var(--font-sans);
+    font-family: var(--font-body);
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -29,15 +29,15 @@
   font-family: var(--font-display);
 }
 
-.font-mono-spec {
-  font-family: var(--font-mono);
+.font-editorial {
+  font-family: var(--font-sans);
 }
 
 .gallery-card {
   position: relative;
   background-color: var(--surface);
-  border: 1px solid var(--line);
-  transition: border-color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .gallery-card::after {
@@ -48,15 +48,15 @@
   opacity: 0;
   transition: opacity 0.35s ease;
   background: radial-gradient(
-    420px circle at var(--mx, 50%) var(--my, 35%),
+    460px circle at var(--mx, 50%) var(--my, 35%),
     var(--spotlight),
-    transparent 65%
+    transparent 62%
   );
 }
 
 .gallery-card:hover {
   border-color: var(--line-strong);
-  transform: translateY(-3px);
+  transform: translateY(-2px);
 }
 
 .gallery-card:hover::after {
@@ -64,7 +64,7 @@
 }
 
 .media-frame {
-  background: radial-gradient(circle at 50% 35%, var(--sapphire-glow), #07090d 80%);
+  background: radial-gradient(circle at 50% 35%, var(--sapphire-glow), #06080c 82%);
 }
 
 @media (prefers-reduced-motion: reduce) {

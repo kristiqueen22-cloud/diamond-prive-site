@@ -17,12 +17,12 @@ test.describe('E2E Flows', () => {
     await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(8);
 
     await page.getByTestId('filter-gemstones').click();
-    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(2);
+    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(3);
 
     await page.getByTestId('filter-all').click();
     await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(8);
 
-    await page.getByTestId('piece-card-solitaire-emerald-wg').click();
+    await page.getByTestId('piece-card-serpentine-coil-wg').click();
     await expect(page.getByTestId('piece-modal')).toBeVisible();
 
     await page.keyboard.press('Escape');

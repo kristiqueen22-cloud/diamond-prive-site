@@ -26,22 +26,22 @@ export function CollectionSection() {
   };
 
   return (
-    <section id="collection" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 sm:py-32">
+    <section id="collection" className="mx-auto max-w-7xl px-5 py-24 sm:px-10 sm:py-32">
       <div
         data-reveal
         className="flex flex-col justify-between gap-8 border-b pb-10 lg:flex-row lg:items-end"
         style={{ borderColor: 'var(--line)' }}
       >
         <div>
-          <p className="font-mono-spec mb-3 text-[11px] uppercase tracking-[0.26em] text-[var(--accent)]">
-            Избранные силуэты 2025 и 2026
+          <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
+            Избранные силуэты 2026
           </p>
           <h2 className="font-display text-3xl font-normal tracking-tight text-[var(--ink)] sm:text-5xl">
             Коллекция в белом и жёлтом золоте
           </h2>
         </div>
 
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Фильтр по металлу и камням">
+        <div className="flex flex-wrap gap-2.5" role="tablist" aria-label="Фильтр по металлу и камням">
           {FILTER_TABS.map((tab) => {
             const active = activeFilter === tab.id;
             return (
@@ -52,7 +52,7 @@ export function CollectionSection() {
                 aria-selected={active}
                 data-testid={`filter-${tab.id}`}
                 onClick={() => setActiveFilter(tab.id)}
-                className="rounded-full border px-4 py-2 text-xs uppercase tracking-[0.12em] transition-colors"
+                className="font-editorial border px-5 py-2.5 text-[11px] uppercase tracking-[0.18em] transition-colors"
                 style={{
                   borderColor: active ? 'var(--accent)' : 'var(--line)',
                   backgroundColor: active ? 'var(--accent)' : 'transparent',
@@ -66,13 +66,13 @@ export function CollectionSection() {
         </div>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
         {visiblePieces.map((piece) => (
           <article
             key={piece.id}
             data-testid={`piece-card-${piece.id}`}
             onPointerMove={handleCardPointerMove}
-            className="gallery-card group flex flex-col overflow-hidden rounded-2xl"
+            className="gallery-card group flex flex-col"
           >
             <button
               type="button"
@@ -88,11 +88,11 @@ export function CollectionSection() {
                 />
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-5">
+              <div className="flex flex-1 flex-col justify-between p-6">
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono-spec text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                      {piece.code}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-editorial text-[10px] uppercase tracking-[0.22em] text-[var(--accent)]">
+                      {piece.categoryLabel}
                     </span>
                     <ArrowUpRight
                       size={15}
@@ -100,16 +100,16 @@ export function CollectionSection() {
                     />
                   </div>
 
-                  <h3 className="font-display mt-2 text-2xl font-normal leading-snug text-[var(--ink)]">
+                  <h3 className="font-display mt-2.5 text-2xl font-normal leading-snug text-[var(--ink)]">
                     {piece.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-muted)]">
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--ink-muted)]">
                     {piece.subtitle}
                   </p>
                 </div>
 
                 <div
-                  className="mt-5 border-t pt-3.5 text-[11px] uppercase tracking-[0.14em] text-[var(--ink-muted)]"
+                  className="font-editorial mt-6 border-t pt-4 text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]"
                   style={{ borderColor: 'var(--line)' }}
                 >
                   {piece.metalLabel}

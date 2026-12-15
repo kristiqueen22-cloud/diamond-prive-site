@@ -14,9 +14,9 @@ export function FaqSection() {
         borderColor: 'var(--line)',
       }}
     >
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-10 lg:grid-cols-12">
         <div data-reveal className="lg:col-span-4">
-          <p className="font-mono-spec mb-3 text-[11px] uppercase tracking-[0.26em] text-[var(--accent)]">
+          <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Детали заказа
           </p>
           <h2 className="font-display text-3xl font-normal text-[var(--ink)] sm:text-4xl">

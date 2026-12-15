@@ -1,6 +1,7 @@
 import { CollectionSection } from './components/CollectionSection';
 import { ConciergeSection } from './components/ConciergeSection';
 import { CraftAndCertSection } from './components/CraftAndCertSection';
+import { CursorSpotlight } from './components/CursorSpotlight';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -15,6 +16,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
+      <CursorSpotlight />
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />

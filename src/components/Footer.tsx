@@ -18,7 +18,7 @@ export function Footer() {
         borderColor: 'var(--line)',
       }}
     >
-      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 px-5 sm:px-8 lg:flex-row lg:items-center">
+      <div className="mx-auto flex max-w-7xl flex-col justify-between gap-10 px-5 sm:px-10 lg:flex-row lg:items-center">
         <div className="flex items-center gap-4">
           <img
             src="./images/brand-logo.png"
@@ -44,10 +44,10 @@ export function Footer() {
               rel="noreferrer"
               className="group text-xs transition-colors"
             >
-              <span className="block text-[10px] uppercase tracking-[0.16em] text-[var(--ink-muted)]">
+              <span className="font-editorial block text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
                 {s.label}
               </span>
-              <span className="mt-0.5 block font-mono-spec text-[var(--ink)] group-hover:text-[var(--accent)]">
+              <span className="mt-0.5 block text-[var(--ink)] group-hover:text-[var(--accent)]">
                 {s.handle}
               </span>
             </a>

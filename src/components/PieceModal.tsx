@@ -29,7 +29,7 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
       onClick={onClose}
     >
       <div
-        className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl border md:grid-cols-12"
+        className="relative grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto border md:grid-cols-12"
         style={{
           backgroundColor: 'var(--surface)',
           borderColor: 'var(--line-strong)',
@@ -41,7 +41,7 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
           data-testid="piece-modal-close"
           onClick={onClose}
           aria-label="Закрыть карточку изделия"
-          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-elevated)] text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
+          className="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center border border-[var(--line)] bg-[var(--surface-elevated)] text-[var(--ink)] transition-colors hover:border-[var(--accent)]"
         >
           <X size={16} />
         </button>
@@ -54,14 +54,14 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
           />
         </div>
 
-        <div className="flex flex-col justify-between p-6 sm:p-8 md:col-span-7">
+        <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-7">
           <div>
-            <span className="font-mono-spec text-[11px] uppercase tracking-[0.22em] text-[var(--accent)]">
-              {piece.code} · {piece.metalLabel}
+            <span className="font-editorial text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
+              {piece.categoryLabel} · {piece.metalLabel}
             </span>
             <h3
               id="modal-piece-title"
-              className="font-display mt-2 text-3xl font-normal text-[var(--ink)] sm:text-4xl"
+              className="font-display mt-2.5 text-3xl font-normal text-[var(--ink)] sm:text-4xl"
             >
               {piece.title}
             </h3>
@@ -70,23 +70,23 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
             </p>
 
             <dl
-              className="mt-6 grid grid-cols-1 gap-3 border-y py-4 text-xs sm:grid-cols-2"
+              className="mt-6 grid grid-cols-1 gap-4 border-y py-4 text-xs sm:grid-cols-2"
               style={{ borderColor: 'var(--line)' }}
             >
               <div>
-                <dt className="font-mono-spec uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                <dt className="font-editorial uppercase tracking-[0.18em] text-[var(--ink-muted)]">
                   Камень
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--ink)]">{piece.stoneLabel}</dd>
               </div>
               <div>
-                <dt className="font-mono-spec uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                <dt className="font-editorial uppercase tracking-[0.18em] text-[var(--ink-muted)]">
                   Огранка и объём
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--ink)]">{piece.cutLabel}</dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="font-mono-spec uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                <dt className="font-editorial uppercase tracking-[0.18em] text-[var(--ink-muted)]">
                   Документы
                 </dt>
                 <dd className="mt-1 text-sm text-[var(--ink)]">{piece.certification}</dd>
@@ -103,12 +103,12 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
             </ul>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href={BRAND_LINKS.telegramBot}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex flex-1 items-center justify-center rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.15em] transition-opacity hover:opacity-90"
+              className="font-editorial inline-flex flex-1 items-center justify-center border border-[var(--accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
               style={{
                 backgroundColor: 'var(--accent)',
                 color: 'var(--accent-ink)',
@@ -120,7 +120,7 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
               href={BRAND_LINKS.telegramChannel}
               target="_blank"
               rel="noreferrer"
-              className="text-xs uppercase tracking-[0.14em] text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink)]"
+              className="font-editorial border-b border-[var(--line-strong)] pb-1 text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)] hover:text-[var(--ink)]"
             >
               Каталог в Telegram
             </a>
