@@ -1,0 +1,41 @@
+{
+  "name": "diamond-prive-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DIAMOND PRIVÉ flagship fine-jewelry showcase with spotlight macro video and HyperFrames motion",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "setup:tests": "playwright install chromium",
+    "test:smoke": "playwright test --project=smoke",
+    "test:e2e": "playwright test --project=e2e",
+    "verify": "npm run build && npm run test:smoke && npm run test:e2e"
+  },
+  "dependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@hyperframes/player": "^0.10.43",
+    "@phosphor-icons/react": "^2.1.10",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  },
+  "overrides": {
+    "@babel/helpers": "7.29.19"
+  }
+}

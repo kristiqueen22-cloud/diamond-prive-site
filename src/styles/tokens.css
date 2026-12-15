@@ -1,0 +1,36 @@
+:root,
+[data-theme='dark'] {
+  --bg: #080a0f;
+  --surface: #0f141f;
+  --surface-elevated: #151d2c;
+  --ink: #f3efe7;
+  --ink-muted: #9fa8ba;
+  --line: rgba(200, 168, 107, 0.18);
+  --line-strong: rgba(200, 168, 107, 0.42);
+  --accent: #c8a86b;
+  --accent-ink: #080a0f;
+  --sapphire-glow: rgba(29, 53, 98, 0.34);
+  --spotlight: rgba(200, 168, 107, 0.14);
+  --nav-bg: rgba(8, 10, 15, 0.90);
+}
+
+[data-theme='light'] {
+  --bg: #f5f1ea;
+  --surface: #ece6dc;
+  --surface-elevated: #e3dbce;
+  --ink: #111622;
+  --ink-muted: #525b6e;
+  --line: rgba(17, 22, 34, 0.12);
+  --line-strong: rgba(150, 115, 59, 0.46);
+  --accent: #96733b;
+  --accent-ink: #f5f1ea;
+  --sapphire-glow: rgba(34, 58, 104, 0.08);
+  --spotlight: rgba(150, 115, 59, 0.12);
+  --nav-bg: rgba(245, 241, 234, 0.95);
+}
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Golos Text Variable', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+}

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DIAMOND PRIVÉ · Brand Crest Motion</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background: #080a0f;
+        color: #f3efe7;
+        font-family: 'Cormorant Garamond', Georgia, serif;
+      }
+      .stage {
+        position: relative;
+        width: 1280px;
+        height: 720px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(28, 43, 74, 0.42) 0%, rgba(12, 16, 26, 0.85) 48%, #080a0f 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 48px 72px;
+      }
+      .spotlight-beam {
+        position: absolute;
+        inset: -25%;
+        background: linear-gradient(
+          115deg,
+          transparent 34%,
+          rgba(200, 168, 107, 0.08) 46%,
+          rgba(243, 239, 231, 0.16) 50%,
+          rgba(200, 168, 107, 0.08) 54%,
+          transparent 66%
+        );
+        pointer-events: none;
+        transform: translateX(-60%) rotate(-8deg);
+      }
+      .frame-border {
+        position: absolute;
+        inset: 28px;
+        border: 1px solid rgba(200, 168, 107, 0.22);
+        pointer-events: none;
+      }
+      .corner {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-color: rgba(200, 168, 107, 0.65);
+        border-style: solid;
+      }
+      .corner.tl { top: 28px; left: 28px; border-width: 1px 0 0 1px; }
+      .corner.tr { top: 28px; right: 28px; border-width: 1px 1px 0 0; }
+      .corner.bl { bottom: 28px; left: 28px; border-width: 0 0 1px 1px; }
+      .corner.br { bottom: 28px; right: 28px; border-width: 0 1px 1px 0; }
+
+      .kicker {
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #c8a86b;
+        margin-bottom: 24px;
+      }
+      .crest-wrap {
+        position: relative;
+        width: 212px;
+        height: 212px;
+        border-radius: 50%;
+        padding: 4px;
+        background: radial-gradient(circle, rgba(200, 168, 107, 0.45), rgba(200, 168, 107, 0.08));
+        box-shadow: 0 0 80px rgba(24, 42, 78, 0.55), 0 0 36px rgba(200, 168, 107, 0.14);
+        margin-bottom: 28px;
+      }
+      .crest-wrap img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+      }
+      .brand-title {
+        font-size: 62px;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        line-height: 1.05;
+        color: #f3efe7;
+        margin-bottom: 16px;
+      }
+      .hairline {
+        width: 340px;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, #c8a86b, transparent);
+        margin: 0 auto 20px;
+        transform-origin: center;
+      }
+      .subtitle {
+        font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #9fa8ba;
+      }
+      .specs {
+        margin-top: 22px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        letter-spacing: 0.16em;
+        color: #c8a86b;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      class="stage"
+      data-composition-id="logo-motion"
+      data-width="1280"
+      data-height="720"
+      data-fps="30"
+      data-duration="8"
+    >
+      <div class="spotlight-beam" id="beam"></div>
+      <div class="frame-border"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <div class="kicker" id="kicker">Maison de Haute Joaillerie</div>
+      <div class="crest-wrap" id="crest">
+        <img src="./brand-logo.png" alt="DIAMOND PRIVÉ Crest" />
+      </div>
+      <h1 class="brand-title" id="title">DIAMOND PRIVÉ</h1>
+      <div class="hairline" id="hairline"></div>
+      <p class="subtitle" id="subtitle">Золото 585 и 750 · Природные GIA · Лабораторные IGI</p>
+      <div class="specs" id="specs">ИНДИВИДУАЛЬНЫЙ ПОДБОР И ИЗГОТОВЛЕНИЕ ПОД ЗАКАЗ</div>
+    </div>
+
+    <script src="./gsap.min.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo('#kicker', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power3.out' }, 0.2);
+      tl.fromTo('#crest', { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'power3.out' }, 0.4);
+      tl.fromTo('#title', { opacity: 0, y: 18, letterSpacing: '0.24em' }, { opacity: 1, y: 0, letterSpacing: '0.16em', duration: 1.3, ease: 'power3.out' }, 0.9);
+      tl.fromTo('#hairline', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 1.1, ease: 'power2.out' }, 1.3);
+      tl.fromTo('#subtitle', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 1.0, ease: 'power2.out' }, 1.7);
+      tl.fromTo('#specs', { opacity: 0, y: 10 }, { opacity: 0.92, y: 0, duration: 0.9, ease: 'power2.out' }, 2.1);
+
+      tl.fromTo(
+        '#beam',
+        { xPercent: -55, opacity: 0.15 },
+        { xPercent: 125, opacity: 0.85, duration: 3.6, ease: 'sine.inOut' },
+        1.4
+      );
+      tl.fromTo(
+        '#crest',
+        { boxShadow: '0 0 80px rgba(24, 42, 78, 0.55), 0 0 36px rgba(200, 168, 107, 0.14)' },
+        { boxShadow: '0 0 110px rgba(34, 62, 118, 0.72), 0 0 58px rgba(200, 168, 107, 0.36)', duration: 2.2, ease: 'sine.inOut' },
+        2.5
+      );
+      tl.to('#crest', { boxShadow: '0 0 80px rgba(24, 42, 78, 0.55), 0 0 36px rgba(200, 168, 107, 0.14)', duration: 2.0, ease: 'sine.inOut' }, 5.2);
+
+      window.__timelines['logo-motion'] = tl;
+    </script>
+  </body>
+</html>
