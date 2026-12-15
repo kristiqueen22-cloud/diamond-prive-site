@@ -22,7 +22,7 @@ test.describe('E2E Flows', () => {
     await page.getByTestId('filter-all').click();
     await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(8);
 
-    await page.getByTestId('piece-card-serpentine-coil-wg').click();
+    await page.getByTestId('piece-card-heavy-link-pave-yg').click();
     await expect(page.getByTestId('piece-modal')).toBeVisible();
 
     await page.keyboard.press('Escape');

@@ -20,14 +20,14 @@ export function Hero() {
             data-hero-stagger
             className="font-display text-4xl font-normal leading-[1.08] tracking-[0.01em] text-[#f4f0e8] sm:text-5xl xl:text-[54px]"
           >
-            Культовые силуэты высокой ювелирики и живой огонь бриллиантов
+            Культовые украшения высокого ювелирного искусства
           </h1>
 
           <p
             data-hero-stagger
             className="mt-5 max-w-lg text-base leading-relaxed text-[#cfd5e2] sm:text-[17px]"
           >
-            Исполняем знаковые украшения высокой ювелирики в золоте 750 и сертифицированных бриллиантах в 3-5 раз выгоднее бутиковой цены. Прозрачность чистой воды и ювелирный свет без компромиссов.
+            Исполняем знаковые ювелирные украшения в золоте 750 и сертифицированных бриллиантах в 3-5 раз выгоднее бутиковой цены. Прозрачность чистой воды и ювелирный свет без компромиссов.
           </p>
 
           <div data-hero-stagger className="mt-8 flex flex-wrap items-center gap-6">
