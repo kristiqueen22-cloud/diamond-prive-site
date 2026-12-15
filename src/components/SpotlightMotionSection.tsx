@@ -71,22 +71,22 @@ export function SpotlightMotionSection() {
             Блеск, который не нуждается в фильтрах и придуманных эффектах
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
-            Под направленным ювелирным светом каждая грань показывает реальную геометрию огранки: чистоту возврата света, глубину сапфировых теней и живую дисперсию без искусственных бликов. Для клиентов перед заказом мы также показываем реальные видео камней при дневном освещении.
+            Прямой студийный свет раскрывает подлинную геометрию огранки: прозрачность чистой воды, глубокий контраст граней и живое вращение камней в кадре. Для клиентов перед заказом мы также снимаем реальные видео выбранных изделий при дневном освещении.
           </p>
 
           <div
             className="mt-10 overflow-hidden border"
             style={{
               borderColor: 'var(--line-strong)',
-              backgroundColor: '#07090d',
+              backgroundColor: '#000000',
             }}
           >
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
               <span className="font-editorial text-[11px] uppercase tracking-[0.22em] text-[#c8a86b]">
-                Сигнатура Дома
+                Коллекция в движении
               </span>
               <span className="font-editorial text-[10px] uppercase tracking-[0.18em] text-[#9da6b8]">
-                {reducedMotion ? 'Статичный режим' : 'Свет софитов'}
+                {reducedMotion ? 'Статичный режим' : 'Обзор изделий'}
               </span>
             </div>
 
