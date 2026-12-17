@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   COLLECTION_PIECES,
   FILTER_TABS,
@@ -10,6 +10,15 @@ import { PieceModal } from './PieceModal';
 export function CollectionSection() {
   const [activeFilter, setActiveFilter] = useState<MetalFilter>('all');
   const [selectedPiece, setSelectedPiece] = useState<JewelryPiece | null>(null);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const visiblePieces = useMemo(() => {
     if (activeFilter === 'all') return COLLECTION_PIECES;
@@ -90,13 +99,32 @@ export function CollectionSection() {
               onClick={() => setSelectedPiece(piece)}
               className="flex h-full w-full flex-col text-center focus:outline-none"
             >
-              <div className="media-frame aspect-[4/5] w-full overflow-hidden">
+              <div className="media-frame relative aspect-[4/5] w-full overflow-hidden">
                 <img
                   src={piece.image}
                   alt={piece.title}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
+                {piece.video && !reducedMotion && (
+                  <>
+                    <video
+                      src={piece.video}
+                      poster={piece.image}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={piece.title}
+                      data-testid={`collection-video-${piece.id}`}
+                      className="pointer-events-none absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                    <span className="pointer-events-none absolute top-3 left-3 border border-[rgba(229,235,244,0.28)] bg-[rgba(0,0,0,0.68)] px-2.5 py-1 text-[10px] tracking-[0.2em] uppercase text-[#e5ebf4] backdrop-blur-sm">
+                      3D · Обзор
+                    </span>
+                  </>
+                )}
               </div>
 
               <div className="flex flex-1 flex-col items-center justify-between p-6 text-center">

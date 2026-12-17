@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle, X } from '@phosphor-icons/react';
 import { BRAND_LINKS, type JewelryPiece } from '../content/site';
 
@@ -8,6 +8,15 @@ interface PieceModalProps {
 }
 
 export function PieceModal({ piece, onClose }: PieceModalProps) {
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const onChange = () => setReducedMotion(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
   useEffect(() => {
     if (!piece) return;
     const onKey = (e: KeyboardEvent) => {
@@ -46,12 +55,26 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
           <X size={16} />
         </button>
 
-        <div className="media-frame md:col-span-5">
+        <div className="media-frame relative md:col-span-5">
           <img
             src={piece.image}
             alt={piece.title}
             className="h-full min-h-[280px] w-full object-cover"
           />
+          {piece.video && !reducedMotion && (
+            <video
+              src={piece.video}
+              poster={piece.image}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-label={piece.title}
+              data-testid={`modal-video-${piece.id}`}
+              className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            />
+          )}
         </div>
 
         <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-7">

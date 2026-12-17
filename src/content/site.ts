@@ -11,6 +11,7 @@ export interface JewelryPiece {
   cutLabel: string;
   certification: string;
   image: string;
+  video?: string;
   story: string;
   craftNotes: string[];
 }
@@ -67,6 +68,7 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 2.50 - 5.00 ct + боковые груши',
     certification: 'Оригинальный сертификат GIA или IGI с лазерным номером',
     image: './images/collection/01_white_pear_trilogy_ring.jpg',
+    video: './videos/pear-trilogy-3d.mp4',
     story:
       'Архитектурная трилогия с вытянутым каплевидным бриллиантом чистой воды, фланкированным двумя идеально подобранными боковыми грушами. Утончённая платиновая оправа открывает доступ света к нижней части камня, усиливая его игру и оптический объём.',
     craftNotes: [
@@ -200,6 +202,7 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Oval Cut · суммарно от 8 до 30+ ct под заказ',
     certification: 'Сертификация камней и проверка качества замка',
     image: './images/collection/08_oval_tennis_bracelet.jpg',
+    video: './videos/oval-tennis-3d.mp4',
     story:
       'Эталонная геометрия современного теннисного браслета: непрерывная лента овальных бриллиантов с низким открытым профилем ложится точно по запястью и не переворачивается при движении руки.',
     craftNotes: [
