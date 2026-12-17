@@ -1,36 +1,38 @@
 :root,
 [data-theme='dark'] {
-  --bg: #07090d;
-  --surface: #0c1018;
-  --surface-elevated: #121826;
-  --ink: #f4f0e8;
-  --ink-muted: #9da6b8;
-  --line: rgba(200, 168, 107, 0.22);
-  --line-strong: rgba(200, 168, 107, 0.56);
-  --accent: #c8a86b;
-  --accent-ink: #07090d;
-  --sapphire-glow: rgba(34, 64, 118, 0.34);
-  --spotlight: rgba(226, 196, 134, 0.16);
-  --nav-bg: rgba(7, 9, 13, 0.92);
+  --bg: #000000;
+  --surface: #0a0809;
+  --surface-elevated: #141012;
+  --ink: #f7f0ed;
+  --ink-muted: #baaca6;
+  --line: rgba(235, 198, 180, 0.22);
+  --line-strong: rgba(235, 198, 180, 0.56);
+  --accent: #dfb7a6;
+  --accent-ink: #090707;
+  --platinum-glow: rgba(220, 232, 248, 0.14);
+  --rose-glow: rgba(236, 198, 178, 0.12);
+  --spotlight: rgba(235, 198, 180, 0.16);
+  --nav-bg: rgba(0, 0, 0, 0.9);
 }
 
 [data-theme='light'] {
-  --bg: #f6f2eb;
-  --surface: #ece6dc;
-  --surface-elevated: #e2dacd;
-  --ink: #101520;
-  --ink-muted: #525b6e;
-  --line: rgba(16, 21, 32, 0.14);
-  --line-strong: rgba(148, 112, 58, 0.52);
-  --accent: #94703a;
-  --accent-ink: #f6f2eb;
-  --sapphire-glow: rgba(30, 56, 104, 0.08);
-  --spotlight: rgba(148, 112, 58, 0.13);
-  --nav-bg: rgba(246, 242, 235, 0.96);
+  --bg: #f8f4f1;
+  --surface: #efe8e4;
+  --surface-elevated: #e6dcd7;
+  --ink: #171214;
+  --ink-muted: #5e5052;
+  --line: rgba(23, 18, 20, 0.14);
+  --line-strong: rgba(143, 93, 75, 0.52);
+  --accent: #8f5d4b;
+  --accent-ink: #f8f4f1;
+  --platinum-glow: rgba(143, 93, 75, 0.08);
+  --rose-glow: rgba(143, 93, 75, 0.06);
+  --spotlight: rgba(143, 93, 75, 0.13);
+  --nav-bg: rgba(248, 244, 241, 0.95);
 }
 
 :root {
-  --font-display: 'Cormorant', Georgia, serif;
-  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-body: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Viaoda Libre', Georgia, serif;
+  --font-sans: 'Tenor Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Tenor Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }

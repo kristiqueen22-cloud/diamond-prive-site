@@ -9,7 +9,8 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#collection', label: 'Коллекция' },
-  { href: '#spotlight', label: 'Живой блеск' },
+  { href: '#guide-4c', label: 'Система 4C' },
+  { href: '#process', label: 'Этапы заказа' },
   { href: '#craft', label: 'Стандарты' },
   { href: '#faq', label: 'Вопросы' },
 ];
@@ -33,7 +34,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             className="h-9 w-9 rounded-full object-cover ring-1 ring-[var(--line-strong)]"
           />
           <div className="flex flex-col">
-            <span className="font-display text-xl font-light tracking-[0.22em] text-[var(--ink)]">
+            <span className="font-display text-xl font-normal tracking-[0.22em] text-[var(--ink)]">
               DIAMOND PRIVÉ
             </span>
             <span className="font-editorial text-[9px] font-normal uppercase tracking-[0.34em] text-[var(--ink-muted)]">
@@ -42,12 +43,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           </div>
         </a>
 
-        <nav className="hidden items-center gap-9 md:flex" aria-label="Основная навигация">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Основная навигация">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="font-editorial text-[11px] uppercase tracking-[0.22em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
+              className="font-editorial text-[11px] uppercase tracking-[0.2em] text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
             >
               {item.label}
             </a>
@@ -67,11 +68,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
           <a
             href="#concierge"
-            className="font-editorial hidden border border-[var(--accent)] px-6 py-2.5 text-[10px] uppercase tracking-[0.22em] transition-colors hover:opacity-90 sm:inline-flex"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-ink)',
-            }}
+            className="font-editorial btn-shimmer hidden border px-6 py-2.5 text-[10px] uppercase tracking-[0.22em] transition-opacity hover:opacity-95 sm:inline-flex"
           >
             Персональный расчёт
           </a>
@@ -82,7 +79,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? 'Закрыть меню' : 'Открыть меню'}
             aria-expanded={menuOpen}
-            className="flex h-9 w-9 items-center justify-center border border-[var(--line)] text-[var(--ink)] md:hidden"
+            className="flex h-9 w-9 items-center justify-center border border-[var(--line)] text-[var(--ink)] lg:hidden"
           >
             {menuOpen ? <X size={18} /> : <List size={18} />}
           </button>
@@ -92,7 +89,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       {menuOpen && (
         <div
           data-testid="mobile-menu"
-          className="border-t px-5 py-6 md:hidden"
+          className="border-t px-5 py-6 lg:hidden"
           style={{
             backgroundColor: 'var(--surface)',
             borderColor: 'var(--line)',
@@ -112,11 +109,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             <a
               href="#concierge"
               onClick={() => setMenuOpen(false)}
-              className="font-editorial mt-1 inline-flex w-full items-center justify-center border border-[var(--accent)] px-5 py-3 text-[11px] uppercase tracking-[0.2em]"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-              }}
+              className="font-editorial btn-shimmer mt-1 inline-flex w-full items-center justify-center border px-5 py-3 text-[11px] uppercase tracking-[0.2em]"
             >
               Персональный расчёт
             </a>

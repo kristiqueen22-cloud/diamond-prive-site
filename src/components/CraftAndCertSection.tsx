@@ -7,8 +7,12 @@ export function CraftAndCertSection() {
         <p className="font-editorial text-[10px] font-normal uppercase tracking-[0.34em] text-[var(--accent)]">
           Ювелирный стандарт Дома
         </p>
-        <div className="my-4 h-px w-10 bg-[var(--accent)]/60" aria-hidden="true" />
-        <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
+        <div
+          className="my-4 h-px w-10"
+          style={{ backgroundColor: 'var(--line-strong)' }}
+          aria-hidden="true"
+        />
+        <h2 className="font-display metal-rose-text text-4xl sm:text-5xl">
           Честные материалы, проба металла и подтверждение каждого камня
         </h2>
       </div>
@@ -25,7 +29,7 @@ export function CraftAndCertSection() {
             }}
           >
             <div className="flex flex-col items-center">
-              <span className="font-display text-xl font-light tracking-[0.2em] text-[var(--accent)]">
+              <span className="font-display text-2xl tracking-[0.18em] text-[var(--accent)]">
                 {pillar.index}
               </span>
               <span className="font-editorial mt-1.5 text-[10px] font-normal uppercase tracking-[0.22em] text-[var(--ink-muted)]">
@@ -37,10 +41,10 @@ export function CraftAndCertSection() {
                 aria-hidden="true"
               />
 
-              <h3 className="font-display text-2xl font-light text-[var(--ink)] sm:text-[26px]">
+              <h3 className="font-display text-2xl text-[var(--ink)] sm:text-[26px]">
                 {pillar.title}
               </h3>
-              <p className="mt-3 text-sm font-light leading-relaxed text-[var(--ink-muted)]">
+              <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {pillar.description}
               </p>
             </div>

@@ -1,7 +1,9 @@
+import { BespokeProcessSection } from './components/BespokeProcessSection';
 import { CollectionSection } from './components/CollectionSection';
 import { ConciergeSection } from './components/ConciergeSection';
 import { CraftAndCertSection } from './components/CraftAndCertSection';
 import { CursorSpotlight } from './components/CursorSpotlight';
+import { Diamond4CSection } from './components/Diamond4CSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -21,7 +23,9 @@ export default function App() {
       <main>
         <Hero />
         <CollectionSection />
+        <Diamond4CSection />
         <SpotlightMotionSection />
+        <BespokeProcessSection />
         <CraftAndCertSection />
         <FaqSection />
         <ConciergeSection />

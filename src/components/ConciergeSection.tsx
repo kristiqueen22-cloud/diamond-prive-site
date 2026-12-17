@@ -4,8 +4,9 @@ import { BRAND_LINKS } from '../content/site';
 
 export function ConciergeSection() {
   const [category, setCategory] = useState('Кольцо / Солитер');
-  const [metal, setMetal] = useState('Белое золото');
+  const [metal, setMetal] = useState('Белое золото 18K');
   const [stone, setStone] = useState('Природный GIA');
+  const [engraving, setEngraving] = useState('');
   const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [submittedBrief, setSubmittedBrief] = useState('');
@@ -19,7 +20,8 @@ export function ConciergeSection() {
       return;
     }
     setError('');
-    const brief = `Запрос расчёта DIAMOND PRIVÉ: ${category}, металл: ${metal}, камень: ${stone}. Детали: ${cleaned}`;
+    const engrPart = engraving.trim() ? `, гравировка внутри: "${engraving.trim()}"` : '';
+    const brief = `Запрос расчёта DIAMOND PRIVÉ: ${category}, металл: ${metal}, камень: ${stone}${engrPart}. Детали: ${cleaned}`;
     setSubmittedBrief(brief);
   };
 
@@ -48,17 +50,14 @@ export function ConciergeSection() {
           <p className="font-editorial mb-3 text-[11px] uppercase tracking-[0.28em] text-[var(--accent)]">
             Персональный расчёт
           </p>
-          <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
+          <h2 className="font-display text-4xl text-[var(--ink)] sm:text-5xl">
             Соберите параметры своего изделия
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
-            Каждый расчёт готовится индивидуально по выбранному силуэту, пробе металла и сертификату камня. Сформируйте короткую заявку здесь и отправьте её в наш Telegram-бот.
+            Каждый расчёт готовится индивидуально по выбранному силуэту, металлу (золото 14K / 18K или платина Pt950), характеристикам камня по системе 4C и вашей личной гравировке. Сформируйте заявку и отправьте её в наш Telegram-бот.
           </p>
 
-          <div
-            className="mt-8 border-t pt-6"
-            style={{ borderColor: 'var(--line)' }}
-          >
+          <div className="mt-8 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
             <p className="font-editorial text-[11px] uppercase tracking-[0.18em] text-[var(--ink-muted)]">
               Или перейдите напрямую:
             </p>
@@ -100,16 +99,16 @@ export function ConciergeSection() {
                 }}
               >
                 <option>Кольцо / Солитер</option>
-                <option>Цветные камни</option>
-                <option>Браслет / Кафф</option>
-                <option>Колье / Серьги</option>
-                <option>По вашему фото</option>
+                <option>Цветной бриллиант / Параиба</option>
+                <option>Теннисный браслет</option>
+                <option>Серьги / Колье</option>
+                <option>По вашему фото (3D-проект)</option>
               </select>
             </label>
 
             <label className="block">
               <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-                Металл
+                Металл и проба
               </span>
               <select
                 value={metal}
@@ -120,9 +119,13 @@ export function ConciergeSection() {
                   borderColor: 'var(--line)',
                 }}
               >
-                <option>Белое золото</option>
-                <option>Жёлтое золото</option>
-                <option>Биколор (два золота)</option>
+                <option>Белое золото 18K</option>
+                <option>Белое золото 14K</option>
+                <option>Жёлтое золото 18K</option>
+                <option>Жёлтое золото 14K</option>
+                <option>Розовое золото 18K</option>
+                <option>Розовое золото 14K</option>
+                <option>Платина Pt950</option>
               </select>
             </label>
 
@@ -141,21 +144,39 @@ export function ConciergeSection() {
               >
                 <option>Природный GIA</option>
                 <option>Лабораторный IGI</option>
-                <option>Изумруд или сапфир</option>
+                <option>Цветной бриллиант / Параиба</option>
               </select>
             </label>
           </div>
 
           <label className="block">
             <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
-              Размер, желаемая каратность или комментарий
+              Индивидуальная гравировка внутри изделия (по желанию)
+            </span>
+            <input
+              type="text"
+              data-testid="concierge-engraving"
+              value={engraving}
+              onChange={(e) => setEngraving(e.target.value)}
+              placeholder="Без сторонних брендов: укажите инициалы, дату или памятную фразу"
+              className="mt-2 w-full border px-4 py-2.5 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
+              style={{
+                backgroundColor: 'var(--bg)',
+                borderColor: 'var(--line)',
+              }}
+            />
+          </label>
+
+          <label className="block">
+            <span className="font-editorial text-[10px] uppercase tracking-[0.2em] text-[var(--ink-muted)]">
+              Размер, желаемая каратность (0,30 - 10+ ct) или комментарий
             </span>
             <textarea
               rows={3}
               data-testid="concierge-notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Например: размер кольца 16.5, ориентир 2 ct, огранка овал или изумруд"
+              placeholder="Например: размер кольца 16.5, ориентир 3 ct, цвет E, чистота VVS1, доставка в Москву"
               className="mt-2 w-full border px-4 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--ink-muted)]/60 focus:border-[var(--accent)] focus:outline-none"
               style={{
                 backgroundColor: 'var(--bg)',
@@ -173,11 +194,7 @@ export function ConciergeSection() {
           <button
             type="submit"
             data-testid="concierge-submit"
-            className="font-editorial inline-flex items-center justify-center border border-[var(--accent)] px-8 py-4 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
-            style={{
-              backgroundColor: 'var(--accent)',
-              color: 'var(--accent-ink)',
-            }}
+            className="font-editorial btn-shimmer inline-flex items-center justify-center border px-8 py-4 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-95"
           >
             Оставить заявку на расчёт
           </button>
@@ -208,11 +225,7 @@ export function ConciergeSection() {
                   href={`${BRAND_LINKS.telegramBot}?text=${encodeURIComponent(submittedBrief)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="font-editorial inline-flex items-center gap-2 border border-[var(--accent)] px-5 py-2 text-[11px] uppercase tracking-[0.16em]"
-                  style={{
-                    backgroundColor: 'var(--accent)',
-                    color: 'var(--accent-ink)',
-                  }}
+                  className="font-editorial btn-shimmer inline-flex items-center gap-2 border px-5 py-2 text-[11px] uppercase tracking-[0.16em]"
                 >
                   Отправить в @diamondprive_ai
                 </a>

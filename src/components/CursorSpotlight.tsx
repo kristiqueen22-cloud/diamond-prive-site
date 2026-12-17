@@ -63,8 +63,9 @@ export function CursorSpotlight() {
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-30 h-[420px] w-[420px] rounded-full opacity-0 transition-opacity duration-300"
         style={{
+          transform: 'translate3d(-999px, -999px, 0)',
           background:
-            'radial-gradient(circle, rgba(200, 168, 107, 0.13) 0%, rgba(164, 198, 255, 0.06) 34%, transparent 68%)',
+            'radial-gradient(circle, rgba(223, 183, 166, 0.13) 0%, rgba(220, 234, 255, 0.06) 36%, transparent 68%)',
           mixBlendMode: 'screen',
         }}
       />
@@ -73,8 +74,9 @@ export function CursorSpotlight() {
         aria-hidden="true"
         className="pointer-events-none fixed top-0 left-0 z-30 h-[76px] w-[76px] rounded-full opacity-0 transition-opacity duration-200"
         style={{
+          transform: 'translate3d(-999px, -999px, 0)',
           background:
-            'radial-gradient(circle, rgba(255, 252, 245, 0.24) 0%, rgba(200, 168, 107, 0.10) 45%, transparent 72%)',
+            'radial-gradient(circle, rgba(255, 248, 244, 0.24) 0%, rgba(223, 183, 166, 0.11) 46%, transparent 72%)',
           mixBlendMode: 'screen',
         }}
       />

@@ -33,12 +33,19 @@ export function CollectionSection() {
       >
         <div className="flex max-w-2xl flex-col items-center">
           <p className="font-editorial text-[10px] font-normal uppercase tracking-[0.34em] text-[var(--accent)]">
-            Избранные силуэты 2026
+            Избранные силуэты высокой ювелирки
           </p>
-          <div className="my-4 h-px w-10 bg-[var(--accent)]/60" aria-hidden="true" />
-          <h2 className="font-display text-4xl font-light text-[var(--ink)] sm:text-5xl">
-            Коллекция в белом и жёлтом золоте
+          <div
+            className="my-4 h-px w-10"
+            style={{ backgroundColor: 'var(--line-strong)' }}
+            aria-hidden="true"
+          />
+          <h2 className="font-display metal-rose-text text-4xl sm:text-5xl">
+            Коллекция в золоте 14K / 18K и платине Pt950
           </h2>
+          <p className="mt-3 text-sm text-[var(--ink-muted)]">
+            Белое, жёлтое и розовое золото, платина Pt950, природные GIA и лабораторные IGI бриллианты.
+          </p>
         </div>
 
         <div
@@ -83,7 +90,7 @@ export function CollectionSection() {
               onClick={() => setSelectedPiece(piece)}
               className="flex h-full w-full flex-col text-center focus:outline-none"
             >
-              <div className="media-frame aspect-[3/4] w-full overflow-hidden">
+              <div className="media-frame aspect-[4/5] w-full overflow-hidden">
                 <img
                   src={piece.image}
                   alt={piece.title}
@@ -98,10 +105,10 @@ export function CollectionSection() {
                     {piece.categoryLabel}
                   </span>
 
-                  <h3 className="font-display mt-2.5 text-2xl font-light leading-snug text-[var(--ink)] sm:text-[26px]">
+                  <h3 className="font-display mt-2.5 text-2xl leading-snug text-[var(--ink)] sm:text-[26px]">
                     {piece.title}
                   </h3>
-                  <p className="mt-2 max-w-xs text-xs font-light leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
                     {piece.subtitle}
                   </p>
                 </div>

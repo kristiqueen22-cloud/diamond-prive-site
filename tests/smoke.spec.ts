@@ -15,7 +15,7 @@ test.describe('Smoke QA', () => {
 
     await expect(page).toHaveTitle(/DIAMOND PRIVÉ/);
 
-    for (const id of ['#top', '#collection', '#spotlight', '#craft', '#faq', '#concierge']) {
+    for (const id of ['#top', '#collection', '#guide-4c', '#spotlight', '#process', '#craft', '#faq', '#concierge']) {
       await expect(page.locator(id)).toBeVisible();
     }
 
@@ -36,13 +36,14 @@ test.describe('Smoke QA', () => {
       );
       return imgs.map((i) => ({ src: i.getAttribute('src'), width: i.naturalWidth }));
     });
-    expect(imgStates.length).toBeGreaterThanOrEqual(10);
+    expect(imgStates.length).toBeGreaterThanOrEqual(11);
     for (const st of imgStates) {
       expect(st.width, `Broken image: ${st.src}`).toBeGreaterThan(0);
     }
 
-    // Check embedded videos and HyperFrames player
+    // Check embedded videos, sound toggle, and HyperFrames player
     await expect(page.getByTestId('hero-video')).toBeVisible();
+    await expect(page.getByTestId('hero-sound-toggle')).toBeVisible();
     await expect(page.getByTestId('showcase-video')).toBeVisible();
     await expect(page.getByTestId('hyperframes-crest')).toBeVisible();
 
