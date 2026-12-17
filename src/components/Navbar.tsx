@@ -1,6 +1,7 @@
 import { Moon, Sun, List, X } from '@phosphor-icons/react';
 import { useState } from 'react';
 import type { ThemeMode } from '../hooks/useTheme';
+import { NavbarJaguarTrack } from './NavbarJaguarTrack';
 
 interface NavbarProps {
   theme: ThemeMode;
@@ -20,13 +21,12 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
 
   return (
     <header
-      className="fixed top-0 left-0 right-0 z-40 border-b backdrop-blur-md transition-colors duration-300"
+      className="fixed top-0 left-0 right-0 z-40 backdrop-blur-md transition-colors duration-300"
       style={{
         backgroundColor: 'var(--nav-bg)',
-        borderColor: 'var(--line)',
       }}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-10">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-3 sm:px-10">
         <a href="#top" className="flex items-center gap-3.5 focus:outline-none">
           <img
             src="./images/brand-logo.png"
@@ -85,6 +85,8 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
           </button>
         </div>
       </div>
+
+      <NavbarJaguarTrack />
 
       {menuOpen && (
         <div
