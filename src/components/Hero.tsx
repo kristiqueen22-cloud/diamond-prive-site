@@ -20,13 +20,13 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative grid min-h-screen grid-cols-1 pt-24 lg:grid-cols-12"
+      className="relative grid min-h-screen grid-cols-1 pt-18 lg:grid-cols-12"
       style={{
         backgroundColor: 'var(--bg)',
         color: 'var(--ink)',
       }}
     >
-      <div className="relative z-10 flex flex-col items-center justify-between px-6 py-10 text-center sm:px-12 lg:col-span-6 lg:min-h-[calc(100vh-6rem)] lg:px-14 lg:py-10 xl:px-20">
+      <div className="relative z-10 flex flex-col items-center justify-between px-6 py-10 text-center sm:px-12 lg:col-span-6 lg:min-h-[calc(100vh-4.5rem)] lg:px-14 lg:py-10 xl:px-20">
         <div className="my-auto flex max-w-xl flex-col items-center text-center">
           <p
             data-hero-stagger

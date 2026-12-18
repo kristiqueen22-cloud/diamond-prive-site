@@ -114,11 +114,11 @@ export function Diamond4CSection() {
                 </p>
                 <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {[
-                    { weight: '0,30 - 0,90 ct', role: 'Деликатная ежедневная классика и паве' },
-                    { weight: '1,00 - 2,50 ct', role: 'Универсальный центр помолвочных колец' },
-                    { weight: '3,00 - 5,00 ct', role: 'Заметный коллекционный формат трилогий' },
-                    { weight: '6,00 - 10+ ct', role: 'Уникальные солитеры высокой ювелирки' },
-                  ].map((item, idx) => (
+                    { weight: '0,30 - 0,90 ct', role: 'Деликатная ежедневная классика и паве', size: 28 },
+                    { weight: '1,00 - 2,50 ct', role: 'Универсальный центр помолвочных колец', size: 38 },
+                    { weight: '3,00 - 5,00 ct', role: 'Заметный коллекционный формат трилогий', size: 48 },
+                    { weight: '6,00 - 10+ ct', role: 'Уникальные солитеры высокой ювелирки', size: 60 },
+                  ].map((item) => (
                     <div
                       key={item.weight}
                       className="flex flex-col items-center border p-4 text-center"
@@ -127,14 +127,17 @@ export function Diamond4CSection() {
                         borderColor: 'var(--line)',
                       }}
                     >
-                      <span
-                        className="mb-3 inline-block rounded-full border border-[var(--accent)]/60 bg-[radial-gradient(circle_at_35%_35%,#ffffff,#dfb7a6_65%,#3b2d29)]"
-                        style={{
-                          width: `${20 + idx * 10}px`,
-                          height: `${20 + idx * 10}px`,
-                        }}
-                        aria-hidden="true"
-                      />
+                      <div className="mb-3 flex h-[64px] items-center justify-center">
+                        <img
+                          src="./images/diamond-4c/gia-d.webp"
+                          alt={`Бриллиант ${item.weight}`}
+                          style={{
+                            width: `${item.size}px`,
+                            height: `${item.size}px`,
+                          }}
+                          className="object-contain"
+                        />
+                      </div>
                       <p className="font-editorial text-xs uppercase tracking-[0.14em] text-[var(--ink)]">
                         {item.weight}
                       </p>
@@ -156,39 +159,26 @@ export function Diamond4CSection() {
                   Чем ближе группа к началу алфавита (D-F), тем выше ледяная бесцветность кристалла. Также работаем с редкими цветными бриллиантами Fancy Yellow, Fancy Pink и Fancy Blue.
                 </p>
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-                  {DIAMOND_COLOR_SCALE.map((c, idx) => {
-                    const tint = [
-                      '#ffffff',
-                      '#fdfdfc',
-                      '#fafaf6',
-                      '#f5f2e6',
-                      '#efe8d2',
-                      '#eadfc0',
-                      '#e2d2a6',
-                    ][idx];
-                    return (
-                      <div
-                        key={c.grade}
-                        className="flex flex-col items-center border p-3 text-center"
-                        style={{
-                          backgroundColor: 'var(--bg)',
-                          borderColor: idx <= 2 ? 'var(--line-strong)' : 'var(--line)',
-                        }}
-                      >
-                        <span
-                          className="mb-2.5 h-8 w-8 rounded-full border border-white/25"
-                          style={{
-                            background: `radial-gradient(circle at 35% 30%, #ffffff, ${tint} 70%, #5a5244 100%)`,
-                          }}
-                          aria-hidden="true"
-                        />
-                        <span className="font-display text-xl text-[var(--ink)]">{c.grade}</span>
-                        <span className="mt-1 text-[10px] leading-tight text-[var(--accent)]">
-                          {c.title}
-                        </span>
-                      </div>
-                    );
-                  })}
+                  {DIAMOND_COLOR_SCALE.map((c, idx) => (
+                    <div
+                      key={c.grade}
+                      className="flex flex-col items-center border p-3 text-center"
+                      style={{
+                        backgroundColor: 'var(--bg)',
+                        borderColor: idx <= 2 ? 'var(--line-strong)' : 'var(--line)',
+                      }}
+                    >
+                      <img
+                        src={`./images/diamond-4c/gia-${c.grade.toLowerCase()}.webp`}
+                        alt={`Бриллиант цвета ${c.grade} по шкале GIA`}
+                        className="mb-2.5 h-14 w-14 object-contain sm:h-16 sm:w-16"
+                      />
+                      <span className="font-display text-xl text-[var(--ink)]">{c.grade}</span>
+                      <span className="mt-1 text-[10px] leading-tight text-[var(--accent)]">
+                        {c.title}
+                      </span>
+                    </div>
+                  ))}
                 </div>
                 <p className="mt-4 text-xs text-[var(--ink-muted)]">
                   Наша базовая рекомендация для платины Pt950 и белого золота: категории D, E, F и G.
