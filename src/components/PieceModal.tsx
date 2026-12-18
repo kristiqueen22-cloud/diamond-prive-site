@@ -59,8 +59,38 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
           <img
             src={piece.image}
             alt={piece.title}
-            className="h-full min-h-[280px] w-full object-cover"
+            className="h-full min-h-[260px] w-full object-cover"
           />
+          {!reducedMotion && !piece.video && (
+            <>
+              <span
+                aria-hidden="true"
+                className="card-diamond-sheen"
+                style={{ animationDelay: '0.3s' }}
+              />
+              {piece.glintPoints?.map((gp, gi) => (
+                <svg
+                  key={gi}
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="card-facet-glint"
+                  style={{
+                    left: gp.x,
+                    top: gp.y,
+                    animationDelay: gp.delay,
+                    width: `${Math.round(16 * (gp.scale ?? 1))}px`,
+                    height: `${Math.round(16 * (gp.scale ?? 1))}px`,
+                  }}
+                >
+                  <path
+                    d="M12 0L13.6 10.4L24 12L13.6 13.6L12 24L10.4 13.6L0 12L10.4 10.4L12 0Z"
+                    fill="currentColor"
+                  />
+                </svg>
+              ))}
+            </>
+          )}
           {piece.video && !reducedMotion && (
             <video
               src={piece.video}
@@ -77,23 +107,23 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
           )}
         </div>
 
-        <div className="flex flex-col justify-between p-6 sm:p-9 md:col-span-7">
+        <div className="flex flex-col justify-between p-5 sm:p-7 md:col-span-7">
           <div>
-            <span className="font-editorial text-[11px] uppercase tracking-[0.24em] text-[var(--accent)]">
+            <span className="font-editorial block pr-12 text-[10px] uppercase tracking-[0.22em] text-[var(--accent)]">
               {piece.categoryLabel} · {piece.metalLabel}
             </span>
             <h3
               id="modal-piece-title"
-              className="font-display mt-2.5 text-3xl font-light text-[var(--ink)] sm:text-4xl"
+              className="font-display mt-2 text-2xl font-light text-[var(--ink)] sm:text-3xl"
             >
               {piece.title}
             </h3>
-            <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)] sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)]">
               {piece.story}
             </p>
 
             <dl
-              className="mt-6 grid grid-cols-1 gap-4 border-y py-4 text-xs sm:grid-cols-2"
+              className="mt-4 grid grid-cols-1 gap-3 border-y py-3 text-xs sm:grid-cols-2"
               style={{ borderColor: 'var(--line)' }}
             >
               <div>
@@ -116,26 +146,24 @@ export function PieceModal({ piece, onClose }: PieceModalProps) {
               </div>
             </dl>
 
-            <ul className="mt-5 space-y-2.5">
+            <ul className="mt-4 space-y-2">
               {piece.craftNotes.map((note) => (
-                <li key={note} className="flex items-start gap-2.5 text-sm text-[var(--ink-muted)]">
-                  <CheckCircle size={16} className="mt-0.5 shrink-0 text-[var(--accent)]" />
+                <li key={note} className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-muted)] sm:text-sm">
+                  <CheckCircle size={15} className="mt-0.5 shrink-0 text-[var(--accent)]" />
                   <span>{note}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
-              href={BRAND_LINKS.telegramBot}
+              href={`${BRAND_LINKS.telegramBot}?text=${encodeURIComponent(
+                `Здравствуйте! Интересует расчёт изделия "${piece.title}" (${piece.metalLabel}).`
+              )}`}
               target="_blank"
               rel="noreferrer"
-              className="font-editorial inline-flex flex-1 items-center justify-center border border-[var(--accent)] px-6 py-3.5 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
-              style={{
-                backgroundColor: 'var(--accent)',
-                color: 'var(--accent-ink)',
-              }}
+              className="font-editorial btn-shimmer inline-flex flex-1 items-center justify-center border px-6 py-3 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-90"
             >
               Запросить индивидуальный расчёт
             </a>

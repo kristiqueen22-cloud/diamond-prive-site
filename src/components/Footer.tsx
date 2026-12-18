@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { BRAND_LINKS } from '../content/site';
+import { LegalModal, type LegalDocType } from './LegalModal';
 
 const SOCIALS = [
   { label: 'Telegram-канал', handle: '@DIAMONDPRIVE2026', href: BRAND_LINKS.telegramChannel },
@@ -8,11 +10,13 @@ const SOCIALS = [
   { label: 'Rutube', handle: 'Канал бренда', href: BRAND_LINKS.rutube },
   { label: 'Дзен', handle: 'dzen.ru/diamondprive_ru', href: BRAND_LINKS.dzen },
   { label: 'YouTube Shorts', handle: '@diamondprive_ru', href: BRAND_LINKS.youtube },
-  { label: 'Instagram', handle: '@diamondprive_ru', href: BRAND_LINKS.instagram },
+  { label: 'Instagram*', handle: '@diamondprive_ru', href: BRAND_LINKS.instagram },
   { label: 'TikTok', handle: '@diamondprive.brand', href: BRAND_LINKS.tiktok },
 ];
 
 export function Footer() {
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>(null);
+
   return (
     <footer
       className="border-t py-14"
@@ -57,6 +61,41 @@ export function Footer() {
           ))}
         </div>
       </div>
+
+      <div
+        className="mx-auto mt-10 flex max-w-7xl flex-col gap-4 border-t px-5 pt-6 text-[11px] leading-relaxed text-[var(--ink-muted)] sm:flex-row sm:items-end sm:justify-between sm:px-10"
+        style={{ borderColor: 'var(--line)' }}
+      >
+        <div className="space-y-1">
+          <p>
+            Изображения представлены как образцы ювелирного исполнения. Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ).
+          </p>
+          <p>
+            * Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.
+          </p>
+        </div>
+
+        <div className="flex shrink-0 flex-wrap items-center gap-5">
+          <button
+            type="button"
+            data-testid="legal-privacy-btn"
+            onClick={() => setLegalDoc('privacy')}
+            className="border-b border-[var(--line)] pb-0.5 transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+          >
+            Политика конфиденциальности
+          </button>
+          <button
+            type="button"
+            data-testid="legal-terms-btn"
+            onClick={() => setLegalDoc('terms')}
+            className="border-b border-[var(--line)] pb-0.5 transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)]"
+          >
+            Условия заказа
+          </button>
+        </div>
+      </div>
+
+      <LegalModal doc={legalDoc} onClose={() => setLegalDoc(null)} />
     </footer>
   );
 }

@@ -1,5 +1,12 @@
 export type MetalFilter = 'all' | 'white' | 'yellow' | 'rose' | 'gemstones';
 
+export interface FacetGlint {
+  x: string;
+  y: string;
+  delay: string;
+  scale?: number;
+}
+
 export interface JewelryPiece {
   id: string;
   categoryLabel: string;
@@ -12,6 +19,7 @@ export interface JewelryPiece {
   certification: string;
   image: string;
   video?: string;
+  glintPoints?: FacetGlint[];
   story: string;
   craftNotes: string[];
 }
@@ -68,6 +76,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 2.50 - 5.00 ct + боковые груши',
     certification: 'Оригинальный сертификат GIA или IGI с лазерным номером',
     image: './images/collection/01_white_pear_trilogy_ring.jpg',
+    glintPoints: [
+      { x: '57.1%', y: '33.3%', delay: '0.4s', scale: 1.05 },
+      { x: '36.3%', y: '40.6%', delay: '3.2s', scale: 0.85 },
+    ],
     story:
       'Архитектурная трилогия с вытянутым каплевидным бриллиантом чистой воды, фланкированным двумя идеально подобранными боковыми грушами. Утончённая платиновая оправа открывает доступ света к нижней части камня, усиливая его игру и оптический объём.',
     craftNotes: [
@@ -87,6 +99,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Heart Brilliant 2.00 - 4.50 ct + Tapered Baguettes',
     certification: 'Сертификат GIA или IGI с подтверждением симметрии огранки',
     image: './images/collection/02_heart_baguette_ring.jpg',
+    glintPoints: [
+      { x: '62.4%', y: '36.8%', delay: '1.1s', scale: 1.0 },
+      { x: '44.2%', y: '43.1%', delay: '4.1s', scale: 0.85 },
+    ],
     story:
       'Символ высокого ювелирного искусства: выразительный бриллиант идеальной сердцевидной симметрии уравновешен строгой геометрией конических багетов по плечам шинки.',
     craftNotes: [
@@ -106,6 +122,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 2.00 - 6.00 ct',
     certification: 'Паспорт цвета Fancy Yellow от лаборатории GIA или IGI',
     image: './images/collection/03_fancy_yellow_pear_ring.jpg',
+    glintPoints: [
+      { x: '28.0%', y: '43.9%', delay: '1.9s', scale: 0.9 },
+      { x: '72.0%', y: '44.0%', delay: '5.0s', scale: 1.0 },
+    ],
     story:
       'Насыщенный канареечный оттенок центрального камня подчёркнут тёплыми золотыми крапанами 18K, а контраст с ледяной чистотой двух белых груш делает цвет ещё глубже и ярче.',
     craftNotes: [
@@ -125,6 +145,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 1.50 - 5.00 ct',
     certification: 'Сертификат IGI или GIA на цветной бриллиант',
     image: './images/collection/04_fancy_pink_pear_ring.jpg',
+    glintPoints: [
+      { x: '61.8%', y: '31.9%', delay: '2.5s', scale: 0.95 },
+      { x: '38.2%', y: '31.8%', delay: '5.6s', scale: 0.8 },
+    ],
     story:
       'Редкий пастельный оттенок лепестка сакуры в обрамлении розового золота 18K и белых бриллиантов по бокам. Максимально романтичный и коллекционный силуэт.',
     craftNotes: [
@@ -144,6 +168,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 3.00 - 7.00 ct',
     certification: 'Независимая геммологическая экспертиза на камень',
     image: './images/collection/05_paraiba_pear_ring.jpg',
+    glintPoints: [
+      { x: '63.7%', y: '38.7%', delay: '0.8s', scale: 0.95 },
+      { x: '35.3%', y: '38.9%', delay: '3.9s', scale: 0.85 },
+    ],
     story:
       'Кристалл редкого электрического оттенка морской лагуны буквально светится изнутри даже при приглушённом свете, а боковые белые бриллианты создают чистое ювелирное обрамление.',
     craftNotes: [
@@ -163,6 +191,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear Cut 2.00 - 5.00 ct',
     certification: 'Сертификат IGI или GIA с точным индексом цвета',
     image: './images/collection/06_fancy_blue_pear_ring.jpg',
+    glintPoints: [
+      { x: '64.4%', y: '29.6%', delay: '2.1s', scale: 0.95 },
+      { x: '38.9%', y: '29.3%', delay: '4.8s', scale: 0.8 },
+    ],
     story:
       'Величественный глубокий синий оттенок в окружении холодного блеска платины Pt950 и искрящихся белых бриллиантов. Элегантная классика коллекционного уровня.',
     craftNotes: [
@@ -182,6 +214,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Кластер Pear + Marquise · 1.20 - 4.00 ct',
     certification: 'Паспорт характеристик камней и контроль закрепки',
     image: './images/collection/07_butterfly_diamond_cluster.jpg',
+    glintPoints: [
+      { x: '45.2%', y: '42.4%', delay: '1.5s', scale: 1.0 },
+      { x: '29.8%', y: '51.0%', delay: '4.4s', scale: 0.85 },
+    ],
     story:
       'Один из самых востребованных силуэтов сезона: четыре идеально состыкованных бриллианта огранки груша и маркиз складываются в объёмный парящий силуэт с минимумом видимого металла.',
     craftNotes: [
@@ -201,6 +237,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Round & Oval Cut · от 3 до 20+ ct под заказ',
     certification: 'Сертификация камней и проверка качества двойного замка',
     image: './images/collection/08_oval_tennis_bracelet.jpg',
+    glintPoints: [
+      { x: '64.7%', y: '50.1%', delay: '0.6s', scale: 1.05 },
+      { x: '49.7%', y: '50.1%', delay: '3.6s', scale: 0.9 },
+    ],
     story:
       'Подбираем толщину и каратность теннисного браслета точно под ваше запястье: от тонкой повседневной дорожки 3-5 ct и золотой середины 7-10 ct до акцентного овального браслета 15-20+ ct с низким профилем, который не переворачивается при движении руки.',
     craftNotes: [
@@ -220,6 +260,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Radiant & Pear Cut · от 2.00 ct на каждый центр',
     certification: 'Сертификаты GIA или IGI с единым паспортом интенсивности цвета',
     image: './images/collection/09_yellow_radiant_earrings.jpg',
+    glintPoints: [
+      { x: '82.9%', y: '47.9%', delay: '2.8s', scale: 1.0 },
+      { x: '37.9%', y: '53.5%', delay: '5.9s', scale: 0.9 },
+    ],
     story:
       'Ювелирный сет, где каждый жёлтый бриллиант отобран в едином канареечном оттенке: подвижные серьги со ступенчатой огненной огранкой Radiant под белыми маркизами идеально дополняют трилогию с крупной жёлтой грушей. Доступно комплектом или по отдельности.',
     craftNotes: [
@@ -239,6 +283,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Pear & Marquise Crown · от 1.50 до 4.50 ct',
     certification: 'Сертификат GIA или IGI с лазерным номером',
     image: './images/collection/10_crown_tiara_ring.jpg',
+    glintPoints: [
+      { x: '54.9%', y: '38.4%', delay: '1.3s', scale: 1.05 },
+      { x: '64.5%', y: '61.1%', delay: '4.6s', scale: 0.8 },
+    ],
     story:
       'Скульптурная корона-тиара с изогнутой V-образной шинкой, увенчанная крупным грушевидным бриллиантом и каскадом из маркизов и круглых камней. Носится эффектно как самостоятельное кольцо или в паре с классическим солитером.',
     craftNotes: [
@@ -258,6 +306,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Graduated Round Cut · от 12 до 45+ ct под заказ',
     certification: 'Паспорт характеристик камней и сертификаты на центральные звенья',
     image: './images/collection/11_diamond_riviere_necklace.jpg',
+    glintPoints: [
+      { x: '23.5%', y: '64.5%', delay: '2.2s', scale: 0.95 },
+      { x: '83.1%', y: '56.5%', delay: '5.2s', scale: 0.9 },
+    ],
     story:
       'Абсолютная классика вечерних выходов: колье Ривьера с тончайшей балансировкой каждого звена ложится точно по линии ключиц, не перекручивается при движении и наполняет декольте сплошным бриллиантовым светом.',
     craftNotes: [
@@ -277,6 +329,10 @@ export const COLLECTION_PIECES: JewelryPiece[] = [
     cutLabel: 'Emerald Cut 2.50 - 7.00 ct + Tapered Baguettes',
     certification: 'Оригинальный сертификат GIA или IGI с картой чистоты',
     image: './images/collection/12_emerald_cut_solitaire.jpg',
+    glintPoints: [
+      { x: '50.8%', y: '57.7%', delay: '0.9s', scale: 1.05 },
+      { x: '59.7%', y: '35.0%', delay: '4.0s', scale: 0.85 },
+    ],
     story:
       'Эталон сдержанной геометрии и статуса: ступенчатая огранка Emerald Cut создаёт эффект зеркального зала с глубокими вспышками света, подчёркнутыми двумя строгими коническими багетами на чистой платиновой шинке.',
     craftNotes: [

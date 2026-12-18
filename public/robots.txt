@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kristiqueen22-cloud.github.io/diamond-prive-site/sitemap.xml

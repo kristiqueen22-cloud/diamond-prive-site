@@ -104,8 +104,38 @@ export function CollectionSection() {
                   src={piece.image}
                   alt={piece.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="h-full w-full object-cover transition-[transform,filter] duration-700 group-hover:scale-[1.03] group-hover:brightness-[1.06] group-hover:contrast-[1.04]"
                 />
+                {!reducedMotion && !piece.video && (
+                  <>
+                    <span
+                      aria-hidden="true"
+                      className="card-diamond-sheen"
+                      style={{ animationDelay: piece.glintPoints?.[0]?.delay ?? '0.5s' }}
+                    />
+                    {piece.glintPoints?.map((gp, gi) => (
+                      <svg
+                        key={gi}
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        className="card-facet-glint"
+                        style={{
+                          left: gp.x,
+                          top: gp.y,
+                          animationDelay: gp.delay,
+                          width: `${Math.round(14 * (gp.scale ?? 1))}px`,
+                          height: `${Math.round(14 * (gp.scale ?? 1))}px`,
+                        }}
+                      >
+                        <path
+                          d="M12 0L13.6 10.4L24 12L13.6 13.6L12 24L10.4 13.6L0 12L10.4 10.4L12 0Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    ))}
+                  </>
+                )}
                 {piece.video && !reducedMotion && (
                   <>
                     <video
