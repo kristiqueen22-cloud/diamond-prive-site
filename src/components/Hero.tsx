@@ -87,7 +87,23 @@ export function Hero() {
             Создаём эксклюзивные украшения из золота 14K и 18K, а также платины Pt950 с природными и лабораторно выращенными бриллиантами.
           </p>
 
-          <div data-hero-stagger className="mt-8 flex flex-wrap items-center justify-center gap-6">
+          <div
+            data-hero-stagger
+            className="mx-auto mt-5 max-w-md border px-5 py-3.5 text-center"
+            style={{
+              borderColor: 'var(--line)',
+              backgroundColor: 'var(--surface)',
+            }}
+          >
+            <p className="font-editorial text-[9px] font-normal uppercase tracking-[0.26em] text-[var(--accent)]">
+              Витрина избранных силуэтов
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-muted)]">
+              На сайте представлена камерная подборка самых востребованных силуэтов сезона. Это не полный каталог, а лишь небольшая витрина наших возможностей: у нас обширный выбор актуальных трендовых украшений высокого ювелирного класса, и мы изготовим любое изделие по вашему запросу или фото.
+            </p>
+          </div>
+
+          <div data-hero-stagger className="mt-6 flex flex-wrap items-center justify-center gap-6">
             <a
               href="#collection"
               className="font-editorial btn-shimmer inline-flex items-center justify-center border px-8 py-3.5 text-[10px] font-normal uppercase tracking-[0.24em] transition-opacity hover:opacity-95"

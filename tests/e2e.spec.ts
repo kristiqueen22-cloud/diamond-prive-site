@@ -14,13 +14,13 @@ test.describe('E2E Flows', () => {
 
   test('collection filters and piece modal open/close cleanly', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(9);
+    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(12);
 
     await page.getByTestId('filter-gemstones').click();
     await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(5);
 
     await page.getByTestId('filter-all').click();
-    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(9);
+    await expect(page.locator('[data-testid^="piece-card-"]')).toHaveCount(12);
 
     await page.getByTestId('piece-card-white-pear-trilogy').click();
     await expect(page.getByTestId('piece-modal')).toBeVisible();
